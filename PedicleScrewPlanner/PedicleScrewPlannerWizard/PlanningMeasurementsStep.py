@@ -110,7 +110,7 @@ class PlanningMeasurementsStep( PedicleScrewSimulatorStep ):
     self.sSelector.toolTip = "Choose the puncture site"
     # screwList = ['选择穿刺部位', "cS1","cS2","cS3","cS4","cS5"]
     self.sSelector.addItems(self.fidlist)
-    self.connect(self.sSelector, PythonQt.QtCore.SIGNAL('activated(QString)'), self.sSelector_chosen)
+    self.connect(self.sSelector, PythonQt.QtCore.SIGNAL('textActivated(QString)'), self.sSelector_chosen)
     self.__sSelector=''
 
     dText = qt.QLabel('Select screw diameter:')
@@ -118,7 +118,7 @@ class PlanningMeasurementsStep( PedicleScrewSimulatorStep ):
     self.dSelector.toolTip = "Select screw diameter"
     dimList = ['Select screw diametermm', "2.5","3","3.5","4","4.5","5","5.5","6","6.5","7","7.5","8"]
     self.dSelector.addItems(dimList)
-    self.connect(self.dSelector, PythonQt.QtCore.SIGNAL('activated(QString)'), self.dSelector_chosen)
+    self.connect(self.dSelector, PythonQt.QtCore.SIGNAL('textActivated(QString)'), self.dSelector_chosen)
     self.__dSelector=''
 
     self.QHBox0 = qt.QHBoxLayout()
