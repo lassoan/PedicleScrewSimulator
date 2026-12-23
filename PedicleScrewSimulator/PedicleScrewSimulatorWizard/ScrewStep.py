@@ -78,7 +78,7 @@ class ScrewStep(PedicleScrewSimulatorStep):
       self.inputScrewSelector.toolTip = "Select a screw to insert."
       screwList = ['Select a screw','475x30', '475x35', '475x45', '550x30', '550x40', '550x45', '625x35', '625x40', '625x45', '625x50', '700x35', '700x40', '700x45', '700x50']
       self.inputScrewSelector.addItems(screwList)
-      self.connect(self.inputScrewSelector, PythonQt.QtCore.SIGNAL('activated(QString)'), self.combo_chosen)
+      self.connect(self.inputScrewSelector, PythonQt.QtCore.SIGNAL('textActivated(QString)'), self.combo_chosen)
       self.__layout.addRow("Choose Screw:", self.inputScrewSelector)
 
        vText = qt.QLabel("1st Instrumented Level:")
@@ -118,7 +118,7 @@ class ScrewStep(PedicleScrewSimulatorStep):
       self.fiducial = ctk.ctkComboBox()
       self.fiducial.toolTip = "Select an insertion site."
       self.fiducial.addItems(self.fiduciallist)
-      self.connect(self.fiducial, PythonQt.QtCore.SIGNAL('activated(QString)'), self.fiducial_chosen)
+      self.connect(self.fiducial, PythonQt.QtCore.SIGNAL('textActivated(QString)'), self.fiducial_chosen)
 
       #self.screwGridLayout.addWidget(self.fiducial,0,0)
 
@@ -132,7 +132,7 @@ class ScrewStep(PedicleScrewSimulatorStep):
       self.length.toolTip = "Select a screw to insert."
       screwList = ['Select a length (mm)','475', '550','625','700']
       self.length.addItems(screwList)
-      self.connect(self.length, PythonQt.QtCore.SIGNAL('activated(QString)'), self.length_chosen)
+      self.connect(self.length, PythonQt.QtCore.SIGNAL('textActivated(QString)'), self.length_chosen)
       self.lengthMeasure = qt.QLineEdit()
       #self.__layout.addRow("Screw Length:", self.length)
       #self.__layout.addRow("Measured Pedicle Length:", self.lengthMeasure)
@@ -150,7 +150,7 @@ class ScrewStep(PedicleScrewSimulatorStep):
       screwList = ['Select a diameter (mm)','30', '35', '45', '50']
       self.diameter.addItems(screwList)
       self.widthMeasure = qt.QLineEdit()
-      self.connect(self.diameter, PythonQt.QtCore.SIGNAL('activated(QString)'), self.diameter_chosen)
+      self.connect(self.diameter, PythonQt.QtCore.SIGNAL('textActivated(QString)'), self.diameter_chosen)
       #self.__layout.addRow("Screw Diameter:", self.diameter)
       #self.__layout.addRow("Measured Pedicle Width:", self.widthMeasure)
       self.__diameter = ''
